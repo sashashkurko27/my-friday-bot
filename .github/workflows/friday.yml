@@ -1,0 +1,28 @@
+name: Friday GIF Sender
+
+on:
+  schedule:
+    # 04:40 UTC = ровно 07:40 по Минску (UTC+3), 5 = пятница
+    - cron: '40 4 * * 5'
+  workflow_dispatch:
+
+jobs:
+  send-friday-gif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачиваем файлы репозитория
+        uses: actions/checkout@v4
+
+      - name: Настраиваем Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Устанавливаем requests
+        run: pip install requests
+
+      - name: Запускаем отправку гифки
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+          GROUP_CHAT_ID: ${{ secrets.GROUP_CHAT_ID }}
+        run: python Friday_Gif.py
