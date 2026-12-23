@@ -19,7 +19,8 @@ else:
     print(f"Пятница! Ждём случайную задержку: {minutes} мин. ({delay_seconds} сек.)...")
     time.sleep(delay_seconds)
 
-url = "https://telegram.org" + API_TOKEN + "/sendAnimation"
+base_url = "https://" + "api.telegram.org" + "/bot"
+url = base_url + API_TOKEN + "/sendAnimation"
 
 with open("1.mp4", "rb") as video_file:
     response = requests.post(
